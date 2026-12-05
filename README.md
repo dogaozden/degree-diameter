@@ -64,6 +64,7 @@ dates and checks, is in [`research/RESULTS.md`](research/RESULTS.md) (up to 2 No
 | (Δ, D) | Table | Ours | Gain | Method | Lean |
 |---|---:|---:|---:|---|:---:|
 | (3, 8) ² | 256 | **288** | +12.5% | voltage lift / metacyclic Haar | ✓ |
+| (3, 9) | 506 | **520** | +2.8% | voltage lift (joint base and voltage annealing) | — |
 | (3, 10) | 800 | **810** | +1.3% | voltage lift (squad search) | — |
 | (4, 5) | 160 | **162** | +1.2% | evolutionary search | ✓ |
 | (4, 7) | 840 | **864** | +2.9% | vertex-transitive (Cayley-type) | — |
@@ -126,6 +127,7 @@ dates and checks, is in [`research/RESULTS.md`](research/RESULTS.md) (up to 2 No
 | (14, 10) | 1,213,477,190 | **1,350,537,864** | +11.3% | orbit search (Haar) | — |
 | (15, 3) | 374 | **376** | +0.5% | finite geometry | ✓ |
 | (15, 4) | 4,946 | **5,070** | +2.5% | finite geometry | ✓ |
+| (15, 5) ³ | 20,496 | **28,512** | +39.1% | route-chart lift | — |
 | (15, 6) | 842,048 | **870,440** | +3.4% | finite geometry | — |
 | (15, 7) | 2,480,184 | **2,512,488** | +1.3% | hexagon cover + hub vertices | — |
 | (15, 8) | 14,172,480 | **18,666,480** | +31.7% | orbit search (Haar) | — |
@@ -142,6 +144,7 @@ dates and checks, is in [`research/RESULTS.md`](research/RESULTS.md) (up to 2 No
 ¹ (10, 8): the table's 1,176,480 is Gómez's ΩH_q (see below). This record was found on 16 November and compared with the table only;
 files in [`records/bipartite_dd/d10D8/`](records/bipartite_dd/d10D8/).
 ² (3, 8): 288 against 256 is a large jump for a well-studied cell; the literature check found nothing published above 256.
+³ (15, 5): a larger graph than the table's is published, 27,216 (Yugeswardeenoo, Zenodo, October 2026); ours is above it too (see the caveats below).
 (16, 5): beats the table's 27,300, the best published graph (31,460, Cames van Batenburg–Korsky, 2026) and a double cover of
 LANL's (16, 4) graph (32,768).
 
@@ -153,13 +156,16 @@ value to compare with.
 ### Caveats: what has been checked against the literature
 
 A literature check on 1 November 2026 compared 121 record cells with the live wiki, arXiv, journals and preprints, theses and graph
-censuses. Of the cells counted here, **117 hold** (73 table cells and 44 beyond): no larger published bipartite graph was found.
-Not covered by that check: (6, 5) and 48 beyond-table cells found after it closed or missed by it, marked `not_yet_checked` in the CSV, and
-(10, 8), compared with the table only. So some of these cells may have been improved elsewhere. In detail:
+censuses. **117 of them held** (73 table cells and 44 beyond): no larger published bipartite graph was found. Since then (3, 9) was
+checked when it was found (29 November) and (15, 5) was won back (below), so **119 records hold** today (75 table cells and 44 beyond).
+Not covered by any check: (6, 5) and 48 beyond-table cells found after the check or missed by it, marked `not_yet_checked` in the CSV, and
+(10, 8), compared with the table only. These 50 are not counted as holding; some of them may have been improved elsewhere. In detail:
 
-- **Withdrawn:** (15, 5), where we had 20,736 (later 24,624), and (3, 14), where we had 5,706, are **not** claimed. Larger bipartite graphs
-  are published: 27,216 at (15, 5) by D. Yugeswardeenoo (Zenodo, 24 Oct 2026, doi:10.5281/zenodo.23624118), and 6,272 at (3, 14) in
-  the Foster census of cubic edge-transitive graphs (Conder–Potočnik, J. Algebra 2026). We rebuilt and checked both.
+- **Withdrawn:** (3, 14), where we had 5,706, is **not** claimed: 6,272 is published there, in the Foster census of cubic
+  edge-transitive graphs (CSS(6272,3) and CSS(6272,7); Conder–Potočnik, J. Algebra 685, 2026). We rebuilt and checked it.
+- **Lost, then won back:** (15, 5). On 1 November our best was 20,736 (24,624 on 15 November), below the 27,216 published by D. Yugeswardeenoo
+  (Zenodo, 24 Oct 2026, doi:10.5281/zenodo.23624118), which we rebuilt and checked. On 21 November a route-chart lift gave **28,512**,
+  above that published graph, so (15, 5) counts again.
 - **Disputed:** (19, 8), 92,599,320, and (20, 8), 131,610,120. No valid published graph beats ours, but Gómez's 1986 construction ΩH_q
   would claim more at those cells if taken at face value. [Our note](papers/Ozden_OmegaH_D8_note.pdf) shows that ΩH_q as defined has
   diameter at least 9, so the doubt is about the 1986 construction, not about our graphs; both cells are marked `contested`. The same
@@ -279,7 +285,7 @@ and rotate three incidences to make room. The general rule, its proof and comput
   automorphism. This raised most D = 7–10 cells.
 - **Voltage lifts and metacyclic Haar graphs** ([`research/lifts/`](research/lifts/)): the small-degree cells (Δ = 3–5, D = 7–10).
 - **Route-chart lifts** ([`research/theorems/`](research/theorems/)): lifts of a small controller graph whose edges carry "chart letters" over a
-  finite field. These gave (16, 5), (8, 5), (12, 5) and (15, 5) (the last since overtaken by a published graph).
+  finite field. These gave (16, 5), (8, 5), (12, 5) and (15, 5) (a published graph overtook our 20,736 and 24,624; a later lift, 28,512, is above it).
 - **Generalized quadrangles at D = 5** ([`research/d10D7/DM_D5.md`](research/d10D7/DM_D5.md)): (10, 5), (11, 5), (12, 5) and (14, 5), about 20% above the table.
 - **Hexagon + hub vertices** ([`research/squads/exp2/hexd7/`](research/squads/exp2/hexd7/)): the table's D = 7 values are three copies of a
   generalized hexagon H(q). Freeing a point–line pair and adding two hub vertices gains 2 vertices per pair, with a short proof.
