@@ -156,7 +156,7 @@ value to compare with.
 
 ### Caveats: what has been checked against the literature
 
-A literature check on 1 November 2026 compared 121 record cells with the live wiki, arXiv, journals and preprints, theses and graph
+A [literature check on 1 November 2026](research/LITCHECK-2026-11.md) (report, per-cell table and checkers) compared 121 record cells with the live wiki, arXiv, journals and preprints, theses and graph
 censuses. **117 of them held** (73 table cells and 44 beyond): no larger published bipartite graph was found. Since then (3, 9) was
 checked when it was found (29 November) and (15, 5) was won back (below), so **119 records hold** today (75 table cells and 44 beyond).
 Not covered by any check: (6, 5) and 48 beyond-table cells found after the check or missed by it, marked `not_yet_checked` in the CSV, and
